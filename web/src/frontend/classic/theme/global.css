@@ -9,3 +9,16 @@
         align-items: center;
         justify-content: center;
 }
+
+/* Dim the content behind the expanded side menu, on every window size */
+.bx--side-nav__overlay.bx--side-nav__overlay-active {
+    position: fixed;
+    inset: 3rem 0 0 0;
+    width: auto;
+    height: auto;
+    z-index: 6000;
+    opacity: 1;
+    visibility: visible;
+    background-color: rgba(0, 0, 0, 0.5);
+    transition: opacity 110ms, background-color 110ms;
+}

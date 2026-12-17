@@ -264,6 +264,18 @@
                 <div><Loading withOverlay={false} /></div>
                 <div>... medias</div>
             </div>
+        {:then}
+            {#if medias.length === 0}
+                <div class="hint">
+                    {#if UI.selectedPlugin === window.HakuNeko.BookmarkPlugin}
+                        No bookmarks yet. Pick a source with the plug button above, then bookmark a title to find it here.
+                    {:else}
+                        This source has no titles loaded. Press the Update button above to load the list.
+                    {/if}
+                </div>
+            {:else if filteredmedias.length === 0}
+                <div class="hint">No titles match "{mediaNameFilter}".</div>
+            {/if}
         {:catch error}
             <div class="error">
                 <InlineNotification
@@ -345,12 +357,24 @@
         grid-template-columns: 1fr auto;
     }
     #MediaList {
+        position: relative;
         grid-area: MediaList;
         box-sizing: border-box;
         width: 100%;
         overflow-x: hidden;
         background-color: var(--cds-field-01);
         user-select: none;
+    }
+    #MediaList .hint {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        pointer-events: none;
+        padding: 1em;
+        color: var(--cds-text-02);
+        font-size: 0.875rem;
+        line-height: 1.4;
     }
     #MediaList .loading {
         width: 100%;

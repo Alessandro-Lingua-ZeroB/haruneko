@@ -93,8 +93,8 @@
 
     // Pagination
     let page = $state(1);
-    let pageSize = $state(10);
-    let pageSizes = $state([5, 10, 20]);
+    let pageSize = $state(25);
+    let pageSizes = $state([10, 25, 50, 100]);
     let totalItems = $derived(filteredPluginlist.length);
 
     $effect(() => {

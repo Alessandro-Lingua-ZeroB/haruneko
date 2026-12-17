@@ -30,7 +30,7 @@
     </Breadcrumb>
     <div class="article">{@html selectedDocSection?.content.outerHTML}</div>
 {:else}
-    {#each $documentation as docCategory}
+    {#each $documentation.filter((category) => category.sections.length > 0) as docCategory}
         <div class="category">
             <h3 class="name">{docCategory.name}</h3>
             <div class="content">

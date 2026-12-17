@@ -414,6 +414,13 @@
                 <div>... items</div>
             </div>
         {:then}
+            {#if !UI.selectedMedia}
+                <div class="hint">Select a title in the Media List to see its chapters here.</div>
+            {:else if items.length === 0}
+                <div class="hint">No chapters found for this title.</div>
+            {:else if filteredItems.length === 0}
+                <div class="hint">No chapters match the current filter.</div>
+            {/if}
             <VirtualList items={showItems} itemHeight={24} container={itemsdiv} containerHeight={itemsdivHeight}>
                 {#snippet children(item)}
                     <MediaComponent
@@ -517,9 +524,22 @@
         grid-area: ItemFilter;
     }
     #ItemList {
+        position: relative;
         grid-area: ItemList;
         background-color: var(--cds-field-01);
         overflow-x: hidden;
+    }
+    #ItemList .hint {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        pointer-events: none;
+        padding: 1em;
+        color: var(--cds-text-02);
+        font-size: 0.875rem;
+        line-height: 1.4;
+        white-space: normal;
     }
     #ItemList .loading {
         width: 100%;

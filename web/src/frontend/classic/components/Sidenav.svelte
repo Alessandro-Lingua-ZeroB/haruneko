@@ -29,6 +29,7 @@
     import SettingsMenu from './settings/SettingsModal.svelte';
     import PluginSelect from './PluginSelect.svelte';
     import BookmarksImport from './BookmarksImport.svelte';
+    import { AppVersion, RepositoryURL } from '../lib/version';
 
     import { Store as UI } from '../stores/Stores.svelte';
     import { GlobalSettings, Settings as UISettings } from '../stores/Settings.svelte';
@@ -108,7 +109,7 @@
                 text="Viewer"
                 icon={SettingsView}
                 onclick={() => {
-                    settingsSelectedTabs = 1;
+                    settingsSelectedTabs = 2;
                     isSettingsModalOpen = true;
                 }}
             />
@@ -162,19 +163,16 @@
         </SideNavMenu>
         <SideNavMenu  text={GlobalSettings.Locale.Frontend_About()} icon={Information}>
             <SideNavLink
-                text="Code source"
+                text="Source code"
                 icon={LogoGithub}
                 class="clik-item"
-                onclick={() =>
-                    window.open(
-                        'https://hakuneko.download/docs/interface/',
-                    )}
+                onclick={() => window.open(RepositoryURL)}
             />
             <SideNavLink
-                text="Using version X.X.X"
+                text={`Version ${AppVersion}`}
                 icon={App}
                 class="clik-item"
-                onclick={() => window.open('https://todo.com')}
+                onclick={() => window.open(`${RepositoryURL}/releases`)}
             />
             <SideNavLink
                 text="Maintainers"

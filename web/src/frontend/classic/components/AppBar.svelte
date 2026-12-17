@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { AppVersion, AppCodename } from '../lib/version';
     import {
         Button,
         Header,
@@ -78,7 +79,7 @@
         <div id="AppTitle" class:padding-left={Settings.SidenavIconsOnTop.Value}>
             {GlobalSettings.Locale.Frontend_Product_Title()}
             <span class="appdesc">{GlobalSettings.Locale.Frontend_Product_Description()}</span>
-            <span class="beta">(v10.0 beta "HaruNeko")</span>
+            <span class="beta">({AppVersion} "{AppCodename}")</span>
         </div>
     </div>
 
