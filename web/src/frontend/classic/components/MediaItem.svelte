@@ -150,8 +150,8 @@
             kind="ghost"
             tooltipPosition="right"
             tooltipAlignment="end"
-            iconDescription="Cancel"
-            onclick={() => addDownload(item as StoreableMediaContainer<MediaItem>)}
+            iconDescription="Cancel (queued)"
+            onclick={() => removeDownload(downloadTask)}
         >
             <PauseFuture fill="var(--cds-icon-secondary)" />
         </Button>
@@ -203,8 +203,8 @@
             kind="ghost"
             tooltipPosition="right"
             tooltipAlignment="end"
-            iconDescription="Download complete"
-            onclick={() => alert('Download complete. TODO: open folder using system explorer')}
+            iconDescription="Download complete: click to clear it from the list"
+            onclick={() => removeDownload(downloadTask)}
         >
             <FolderOpen fill="var(--cds-support-warning)" />
         </Button>

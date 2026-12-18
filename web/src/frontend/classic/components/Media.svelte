@@ -87,7 +87,7 @@
     }
 </script>
 
-<Box ref={mediadiv} class="media" {style} fill={selected ? 'layer-accent' : undefined}>
+<Box ref={mediadiv} class={selected ? "media selected" : "media"} {style} fill={selected ? 'layer-accent' : undefined}>
     <ContextMenu target={[mediadiv]} bind:open={menuOpen} on:open={menuOpens}>
         <ContextMenuOption indented labelText="Browse Chapters" shortcutText="⌘B" 
             onclick={() => {UI.selectedMedia = media;}}
@@ -186,6 +186,13 @@
     }
     :global(.media:hover) {
         background-color: var(--cds-field-hover-01);
+    }
+    :global(.media.selected) {
+        background-color: var(--cds-layer-selected-01);
+        box-shadow: inset 3px 0 0 var(--cds-border-interactive);
+    }
+    :global(.media.selected .title) {
+        font-weight: 600;
     }
     :global(.media .title) {
         flex: auto;

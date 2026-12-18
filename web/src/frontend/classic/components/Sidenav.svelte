@@ -45,6 +45,11 @@
     let isSettingsModalOpen =  $state(false);
     let isPluginModalOpen = $state(false);
     let isBookmarksImportModalOpen =  $state(false);
+
+    // Close the expanded menu once an entry is chosen (submenu toggles are buttons, not links)
+    function closeOnLinkClick(event: MouseEvent) {
+        if ((event.target as HTMLElement).closest('a.bx--side-nav__link')) isOpen = false;
+    }
 </script>
 
 <PluginSelect bind:isPluginModalOpen on:close={() => (isPluginModalOpen = false)} />
@@ -55,6 +60,8 @@
     <BookmarksImport bind:isModalOpen={isBookmarksImportModalOpen} />
 {/if}
 <SideNav bind:isOpen rail={UISettings.SidenavTrail.Value} expansionBreakpoint={100000}>
+    <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+    <div style="display: contents;" onclick={closeOnLinkClick}>
     <SideNavItems>
         {#if !UISettings.SidenavIconsOnTop.Value}
             <SideNavLink
@@ -163,13 +170,13 @@
         </SideNavMenu>
         <SideNavMenu  text={GlobalSettings.Locale.Frontend_About()} icon={Information}>
             <SideNavLink
-                text="Source code"
+                text={GlobalSettings.Locale.Frontend_Classic_Sidenav_About_SourceCode()}
                 icon={LogoGithub}
                 class="clik-item"
                 onclick={() => window.open(RepositoryURL)}
             />
             <SideNavLink
-                text={`Version ${AppVersion}`}
+                text={GlobalSettings.Locale.Frontend_Classic_Sidenav_About_Version(AppVersion)}
                 icon={App}
                 class="clik-item"
                 onclick={() => window.open(`${RepositoryURL}/releases`)}
@@ -199,4 +206,5 @@
             />
         </SideNavMenu>
     </SideNavItems>
+    </div>
 </SideNav>

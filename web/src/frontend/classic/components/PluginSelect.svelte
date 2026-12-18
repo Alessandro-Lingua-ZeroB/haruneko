@@ -117,9 +117,10 @@
 >
     <div class="content tags">
         <Tile>
-            <div class="lang">
+            <div class="tag-group lang">
                 <strong>{GlobalSettings.Locale[Tags.Language.Title]()}</strong>
-                {#each langTags as item}
+                <div class="chips">
+                {#each langTags.filter((tag) => !pluginTagsFilter.includes(tag)) as item}
                     <Chip
                         class="cursor-pointer"
                         category={item.Category}
@@ -128,9 +129,11 @@
                     />
                 {/each}
             </div>
-            <div class="type">
+            </div>
+            <div class="tag-group type">
                 <strong>{GlobalSettings.Locale[Tags.Media.Title]()}</strong>
-                {#each typeTags as item}
+                <div class="chips">
+                {#each typeTags.filter((tag) => !pluginTagsFilter.includes(tag)) as item}
                     <Chip
                         class="cursor-pointer"
                         category={item.Category}
@@ -139,9 +142,11 @@
                     />
                 {/each}
             </div>
-            <div class="other">
+            </div>
+            <div class="tag-group other">
                 <strong>{GlobalSettings.Locale[R.Tags_Others]()}</strong>
-                {#each otherTags as item}
+                <div class="chips">
+                {#each otherTags.filter((tag) => !pluginTagsFilter.includes(tag)) as item}
                     <Chip
                         class="cursor-pointer"
                         category={item.Category}
@@ -149,11 +154,15 @@
                         on:click={() => addTagFilter(item)}
                     />
                 {/each}
+                </div>
             </div>
         </Tile>
     </div>
     <div id="selectedTags" >
         <span>Tags:</span>
+        {#if pluginTagsFilter.length === 0}
+            <span class="no-tags">none, click a tag above to filter</span>
+        {/if}
         {#each pluginTagsFilter as item}
             <Chip
                 filter
@@ -162,6 +171,9 @@
                 on:close={() => removeTagFilter(item)}
             />
         {/each}
+        {#if pluginTagsFilter.length > 0}
+            <Button kind="ghost" size="small" on:click={() => (pluginTagsFilter = [])}>Clear all</Button>
+        {/if}
     </div>
     <DataTable
         zebra
@@ -296,8 +308,32 @@
         max-height: 90vh;
     }
 
+    .tag-group {
+        display: flex;
+        align-items: baseline;
+        gap: 0.5em;
+        margin: 0.15em 0;
+    }
+    .tag-group > strong {
+        flex: 0 0 7em;
+        text-align: right;
+    }
+    .tag-group .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.1em;
+    }
+    #selectedTags {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25em;
+    }
+    #selectedTags .no-tags {
+        color: var(--cds-text-secondary);
+    }
     .content {
-        text-align: center;
+        text-align: left;
         /* overflow-y: scroll; */
         /* overflow-x: hidden; */
     }

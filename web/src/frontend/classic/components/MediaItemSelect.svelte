@@ -120,12 +120,12 @@
     let langComboboxItems =
         $derived(MediaLanguages.length > 0
             ? [
-                { id: '*', text: '*' },
+                { id: '*', text: GlobalSettings.Locale.Frontend_Classic_ItemList_AllLanguages() },
                 ...MediaLanguages.map((lang) => {
                     return { id: lang, text: GlobalSettings.Locale[lang.Title]() };
                 }),
             ]
-            : [{ id: '*', text: '*' }]);
+            : [{ id: '*', text: GlobalSettings.Locale.Frontend_Classic_ItemList_AllLanguages() }]);
 
     let langFilterID: '*' | Tag = $state('*');
     let langFilter = $derived(langFilterID === '*' ? null : langFilterID);
@@ -415,11 +415,11 @@
             </div>
         {:then}
             {#if !UI.selectedMedia}
-                <div class="hint">Select a title in the Media List to see its chapters here.</div>
+                <div class="hint">{GlobalSettings.Locale.Frontend_Classic_ItemList_NoMediaSelected()}</div>
             {:else if items.length === 0}
-                <div class="hint">No chapters found for this title.</div>
+                <div class="hint">{GlobalSettings.Locale.Frontend_Classic_ItemList_Empty()}</div>
             {:else if filteredItems.length === 0}
-                <div class="hint">No chapters match the current filter.</div>
+                <div class="hint">{GlobalSettings.Locale.Frontend_Classic_ItemList_NoMatch()}</div>
             {/if}
             <VirtualList items={showItems} itemHeight={24} container={itemsdiv} containerHeight={itemsdivHeight}>
                 {#snippet children(item)}
@@ -536,7 +536,7 @@
         right: 0;
         pointer-events: none;
         padding: 1em;
-        color: var(--cds-text-02);
+        color: var(--cds-text-secondary);
         font-size: 0.875rem;
         line-height: 1.4;
         white-space: normal;

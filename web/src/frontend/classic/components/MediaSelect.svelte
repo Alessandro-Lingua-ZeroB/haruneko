@@ -24,6 +24,7 @@
     import VirtualList from '../lib/VirtualList.svelte';
     // UI : Stores
     import {Store as UI } from '../stores/Stores.svelte';
+    import { GlobalSettings } from '../stores/Settings.svelte';
     import { Settings } from '../stores/Settings.svelte';
     // Hakuneko Engine
     import type {
@@ -55,7 +56,7 @@
                 (pluginsFavorites.includes(a.Identifier) ? 0 : 1) -
                     (pluginsFavorites.includes(b.Identifier) ? 0 : 1) ||
                 //sort by string
-                a.Title.localeCompare(b.Title)
+                a.Title.localeCompare(b.Title, undefined, { numeric: true, sensitivity: 'base' })
             );
         });
     const pluginsCombo: ComboBoxItemWithValue[] = [
@@ -85,7 +86,7 @@
     $effect(() => {
         medias;
         filteredmedias = filterMedia(mediaNameFilter).sort((a, b) =>
-            a.Title.localeCompare(b.Title)
+            a.Title.localeCompare(b.Title, undefined, { numeric: true, sensitivity: 'base' })
         );
     });
     let fuse = new Fuse([]);
@@ -268,13 +269,13 @@
             {#if medias.length === 0}
                 <div class="hint">
                     {#if UI.selectedPlugin === window.HakuNeko.BookmarkPlugin}
-                        No bookmarks yet. Pick a source with the plug button above, then bookmark a title to find it here.
+                        {GlobalSettings.Locale.Frontend_Classic_MediaList_EmptyBookmarks()}
                     {:else}
-                        This source has no titles loaded. Press the Update button above to load the list.
+                        {GlobalSettings.Locale.Frontend_Classic_MediaList_EmptyWebsite()}
                     {/if}
                 </div>
             {:else if filteredmedias.length === 0}
-                <div class="hint">No titles match "{mediaNameFilter}".</div>
+                <div class="hint">{GlobalSettings.Locale.Frontend_Classic_MediaList_NoMatch(mediaNameFilter)}</div>
             {/if}
         {:catch error}
             <div class="error">
@@ -372,7 +373,7 @@
         right: 0;
         pointer-events: none;
         padding: 1em;
-        color: var(--cds-text-02);
+        color: var(--cds-text-secondary);
         font-size: 0.875rem;
         line-height: 1.4;
     }

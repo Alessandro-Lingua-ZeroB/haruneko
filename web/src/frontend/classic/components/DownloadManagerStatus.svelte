@@ -12,6 +12,7 @@
     import TrashCan from 'carbon-icons-svelte/lib/TrashCan.svelte';
     import { DownloadTask, Status } from '../../../engine/DownloadTask';
     import DownloadManager from './DownloadManager.svelte';
+    import { GlobalSettings } from '../stores/Settings.svelte';
 
     let previousTasks: DownloadTask[] = [];
     let currentDownload: DownloadTask;
@@ -94,6 +95,7 @@
     };
 
     async function clearTasks() {
+        if(!confirm(GlobalSettings.Locale.Frontend_Classic_DownloadManager_ConfirmDeleteAll())) return;
         await window.HakuNeko.DownloadManager.Dequeue(...downloadTasks);
         refreshStatus();
     }
@@ -119,12 +121,15 @@
                 size="small"
                 icon={Clean}
                 iconDescription="Clear finished tasks"
+                disabled={completed === 0}
                 on:click={() => deleteTasks(Status.Completed)}
             />
             <Button
+                kind="tertiary"
                 size="small"
                 icon={RetryFailed}
                 iconDescription="Retry failed tasks"
+                disabled={failed === 0}
                 on:click={() => retryTasks(Status.Failed)}
             />
             <Button
@@ -132,6 +137,7 @@
                 size="small"
                 icon={TrashCan}
                 iconDescription="Delete all tasks"
+                disabled={downloadTasks.length === 0}
                 on:click={() => clearTasks()}
             />
         </div>
